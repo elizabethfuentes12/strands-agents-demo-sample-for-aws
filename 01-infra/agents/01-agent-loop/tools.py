@@ -14,7 +14,7 @@ _OPS = {
 }
 _NAMES = {"pi": math.pi, "e": math.e}
 _FUNCS = {f: getattr(math, f) for f in ("sqrt", "sin", "cos", "tan", "log", "log10", "exp", "floor", "ceil")}
-_FUNCS.update(abs=abs, round=round)
+_FUNCS.update(abs=abs, round=lambda x, n=0: round(x, max(-100, min(100, int(n)))))
 
 
 def _eval(node):

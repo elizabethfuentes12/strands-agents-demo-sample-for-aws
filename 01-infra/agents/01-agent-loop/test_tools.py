@@ -41,9 +41,17 @@ def test_current_time():
     assert current_time("Mars/Olympus").startswith("Error")
 
 
+def test_round_digits_are_capped():
+    start = time.monotonic()
+    assert calculator("round(5, -10**8)") == "0"
+    assert calculator("round(3.14159, 2)") == "3.14"
+    assert time.monotonic() - start < 1
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_") and callable(fn):
             fn()
             print(f"  PASS {name}")
     print("All tool tests passed.")
+
