@@ -23,6 +23,9 @@ uv pip install --python "$ROOT/.venv/bin/python" -q \
   -r "$ROOT/01-infra/requirements.txt" \
   -r "$ROOT/02-frontend/requirements.txt"
 
+# Stale zips from an earlier deploy are reused by synth; force a rebuild.
+rm -f "$ROOT"/01-infra/agents/*/deployment_package.zip
+
 # --- 2. CDK bootstrap --------------------------------------------------------
 echo "==> [2/7] CDK bootstrap check"
 if ! aws cloudformation describe-stacks --stack-name CDKToolkit --region "$REGION" >/dev/null 2>&1; then

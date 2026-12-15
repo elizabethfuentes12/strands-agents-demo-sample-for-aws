@@ -1,6 +1,6 @@
 """Demo 01 — Agent Loop en vivo.
 
-Strands agent with built-in and custom tools running on AgentCore Runtime.
+Strands agent with custom tools (calculator, current_time, aws_service_lookup) running on AgentCore Runtime.
 The entrypoint streams typed JSON events (see demo_events) so the web UI can
 animate the agent loop: cycles, tool calls, tokens, and final metrics.
 """

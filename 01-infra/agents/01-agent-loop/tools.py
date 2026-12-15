@@ -22,9 +22,12 @@ def _eval(node):
         return node.value
     if isinstance(node, ast.BinOp) and type(node.op) in _OPS:
         left, right = _eval(node.left), _eval(node.right)
-        if isinstance(node.op, ast.Pow) and abs(right) > 100:
-            raise ValueError("exponent too large")
-        return _OPS[type(node.op)](left, right)
+        if isinstance(node.op, ast.Pow) and (abs(right) > 100 or abs(left) > 1e100):
+            raise ValueError("power too large")
+        result = _OPS[type(node.op)](left, right)
+        if isinstance(result, int) and result.bit_length() > 4000:
+            raise ValueError("result too large")
+        return result
     if isinstance(node, ast.UnaryOp) and type(node.op) in _OPS:
         return _OPS[type(node.op)](_eval(node.operand))
     if isinstance(node, ast.Name) and node.id in _NAMES:
@@ -43,8 +46,8 @@ def calculator(expression: str) -> str:
     """
     try:
         return str(_eval(ast.parse(expression.replace("^", "**"), mode="eval").body))
-    except (SyntaxError, ValueError, TypeError, ZeroDivisionError, OverflowError) as exc:
-        return f"Error: cannot evaluate {expression!r} ({exc})."
+    except (SyntaxError, ValueError, TypeError, ZeroDivisionError, OverflowError, RecursionError, MemoryError) as exc:
+        return f"Error: cannot evaluate {expression[:80]!r} ({exc})."
 
 
 @tool
