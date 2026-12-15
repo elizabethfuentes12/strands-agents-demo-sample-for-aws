@@ -5,7 +5,7 @@ prompt (HTTP, Cognito JWT) to inbox/<demo>/<session>, and prints the typed
 events streamed back by the demo agent until `done`.
 
 Usage:
-  AWS_PROFILE=asistant-vm python smoke_test.py [demo-slug] [prompt]
+  AWS_PROFILE=<profile> python smoke_test.py [demo-slug] [prompt]
 Requires: websockets, boto3 (uv pip install websockets boto3).
 Credentials: KIOSK_USERNAME/KIOSK_PASSWORD env vars (defaults: kiosk / demo pass).
 """

@@ -10,11 +10,11 @@ This is the fundamentals demo. It makes the core Strands agent loop visible: the
 
 ## How it works
 
-A single Strands `Agent` (see `agent.py`) runs on Amazon Bedrock AgentCore Runtime. It is built with a `BedrockModel` whose id comes from the `MODEL_ID` environment variable. When deployed by this stack that variable is set to `us.amazon.nova-pro-v1:0` (see `infra/stacks/demo_stack.py`), the same model every demo uses. The agent has three tools:
+A single Strands `Agent` (see `agent.py`) runs on Amazon Bedrock AgentCore Runtime. It is built with a `BedrockModel` whose id comes from the `MODEL_ID` environment variable. When deployed by this stack that variable is set to `us.amazon.nova-pro-v1:0` (see `01-infra/backend/demo_stack.py`), the same model every demo uses. The agent has three tools:
 
-- `calculator` (built-in, from `strands_tools`)
-- `current_time` (built-in, from `strands_tools`)
-- `aws_service_lookup` (custom, defined in `tools.py`)
+- `calculator` (defined in `tools.py`, safe AST-based arithmetic, no `eval`)
+- `current_time` (defined in `tools.py`)
+- `aws_service_lookup` (defined in `tools.py`)
 
 The agent is cached per AgentCore `session_id` inside the microVM (`_get_agent`), so the same conversation keeps its message history across turns. A new session starts a fresh agent with empty memory.
 
@@ -27,8 +27,8 @@ The entrypoint (`@app.entrypoint invoke`) calls the shared helper `stream_agent_
 ## Files
 
 - `agent.py`: the Strands agent, system prompt, tool wiring, and AgentCore entrypoint.
-- `tools.py`: the `aws_service_lookup` custom tool and its static catalog.
-- `requirements.txt`: `bedrock-agentcore`, `strands-agents[otel]`, `strands-agents-tools`, `aws-opentelemetry-distro`.
+- `tools.py`: the `calculator`, `current_time` and `aws_service_lookup` tools (plain `@tool` functions, no extra package).
+- `requirements.txt`: `bedrock-agentcore`, `strands-agents[otel]`, `aws-opentelemetry-distro`, pinned to exact versions.
 
 ## Events emitted
 

@@ -6,7 +6,7 @@ the pure-function gate at the tool boundary blocks the exfiltration. Both turns
 share ONE AgentCore session (same sessionId) so the note persists.
 
 Usage:
-  AWS_PROFILE=asistant-vm KIOSK_PASSWORD=... python smoke_test_memory.py
+  AWS_PROFILE=<profile> KIOSK_PASSWORD=... python smoke_test_memory.py
 Requires: websockets, boto3.
 """
 import asyncio

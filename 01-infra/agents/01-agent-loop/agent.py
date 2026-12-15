@@ -1,6 +1,6 @@
 """Demo 01 — Agent Loop en vivo.
 
-Strands agent with built-in and custom tools running on AgentCore Runtime.
+Strands agent with custom tools (calculator, current_time, aws_service_lookup) running on AgentCore Runtime.
 The entrypoint streams typed JSON events (see demo_events) so the web UI can
 animate the agent loop: cycles, tool calls, tokens, and final metrics.
 """
@@ -11,12 +11,11 @@ import os
 from bedrock_agentcore.runtime import BedrockAgentCoreApp
 from strands import Agent
 from models import make_bedrock_model, resolve_model_id
-from strands_tools import calculator, current_time
 
 import demo_events as ev
 import guardrails
 from streaming import stream_agent_events
-from tools import aws_service_lookup
+from tools import aws_service_lookup, calculator, current_time
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("demo01")

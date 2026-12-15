@@ -41,7 +41,7 @@ A block is enforced by setting `event.cancel_tool` to a message, which stops the
 - `agent.py`: agent, system prompt, tool and hook wiring, AgentCore entrypoint.
 - `hooks.py`: `GuardianHook` with the deny-list, rate-limit, and argument-inspection policies.
 - `tools.py`: the four simulated ops tools.
-- `requirements.txt`: `bedrock-agentcore`, `strands-agents[otel]`, `strands-agents-tools`, `aws-opentelemetry-distro`.
+- `requirements.txt`: `bedrock-agentcore`, `strands-agents[otel]`, `aws-opentelemetry-distro`, pinned to exact versions.
 
 ## Events emitted
 

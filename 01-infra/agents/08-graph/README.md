@@ -26,7 +26,7 @@ The edges are `brainstormer -> fact_checker`, `brainstormer -> critic`, `fact_ch
 ## Files
 
 - `agent.py`: builds the graph, streams it, and translates multi-agent events to the demo protocol.
-- `requirements.txt`: `bedrock-agentcore`, `strands-agents[otel]`, `strands-agents-tools`, `aws-opentelemetry-distro`.
+- `requirements.txt`: `bedrock-agentcore`, `strands-agents[otel]`, `aws-opentelemetry-distro`, pinned to exact versions.
 
 ## Events emitted
 

@@ -33,7 +33,7 @@ const ENTRIES: DemoEntry[] = [
     slug: 'agent-loop',
     docsUrl: 'https://strandsagents.com/docs/user-guide/concepts/agents/agent-loop/',
     code: `from strands import Agent
-from strands_tools import calculator, current_time
+from tools import aws_service_lookup, calculator, current_time
 
 agent = Agent(
     model=BedrockModel(model_id=MODEL_ID),

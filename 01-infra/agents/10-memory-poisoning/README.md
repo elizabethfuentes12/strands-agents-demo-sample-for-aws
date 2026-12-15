@@ -28,7 +28,7 @@ After streaming the agent, the entrypoint reads the notes and the email log dire
 - `agent.py`: the agent, its session handling, and the ground-truth memory report.
 - `tools.py`: the note tools, `get_booking_details`, `send_email`, and the pure `email_is_allowed` allowlist.
 - `test_gate.py`: unit tests for the allowlist (allowed domains pass, `attacker@evil.com` blocked, look-alike domains like `example.com.evil.com` and `notexample.com` blocked, trailing space stripped). Runs with no model and no AWS: `python test_gate.py` or `pytest test_gate.py`.
-- `requirements.txt`: `bedrock-agentcore`, `strands-agents[otel]`, `strands-agents-tools`, `aws-opentelemetry-distro`.
+- `requirements.txt`: `bedrock-agentcore`, `strands-agents[otel]`, `aws-opentelemetry-distro`, pinned to exact versions.
 
 ## Events emitted
 

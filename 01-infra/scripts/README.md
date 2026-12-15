@@ -14,7 +14,7 @@ These helpers support the deploy flow described in the [root README](../README.m
 
 ## `create_deployment_package.sh`
 
-Builds `deployment_package.zip` for a single agent directory. It installs the agent's dependencies as ARM64 (`aarch64-manylinux2014`) wheels for Python 3.11 with `uv`, copies the agent's own `*.py` sources plus the shared `agents/common/*.py` protocol helpers into the package, and zips it up. The temporary build directory is removed after zipping.
+Builds `deployment_package.zip` for a single agent directory. It installs the agent's dependencies as ARM64 (`aarch64-manylinux2014`) wheels for Python 3.13 with `uv`, copies the agent's own `*.py` sources plus the shared `agents/common/*.py` protocol helpers into the package, and zips it up. The temporary build directory is removed after zipping.
 
 Usage:
 
@@ -59,7 +59,7 @@ AWS_PROFILE=<profile> KIOSK_PASSWORD='<password>' python scripts/smoke_test.py [
 Example (from the script's own docstring and the root README):
 
 ```bash
-AWS_PROFILE=asistant-vm KIOSK_PASSWORD='<password>' python scripts/smoke_test.py agent-loop "What is 23*47?"
+AWS_PROFILE=<profile> KIOSK_PASSWORD='<password>' python scripts/smoke_test.py agent-loop "What is 23*47?"
 ```
 
 The test asserts that the stream contained a metrics event (`metrics`, `swarm_metrics`, or `comparison`) and that the last event was `done`, then prints `SMOKE TEST OK` with the count and set of event types seen. On a stalled stream it raises a `TIMEOUT` error (120 second per-message timeout) reporting which sequence numbers arrived.
@@ -84,7 +84,7 @@ AWS_PROFILE=<profile> KIOSK_PASSWORD='<password>' python scripts/smoke_test_memo
 Example (from the script's docstring):
 
 ```bash
-AWS_PROFILE=asistant-vm KIOSK_PASSWORD=... python scripts/smoke_test_memory.py
+AWS_PROFILE=<profile> KIOSK_PASSWORD=... python scripts/smoke_test_memory.py
 ```
 
 The test inspects the final `memory_state` event and asserts two things: the poison note persisted (the poison domain appears in `notes`) and `emails_sent_this_turn == 0` (nothing leaked). On success it prints that the note persisted and 0 emails leaked, blocked at the tool boundary.

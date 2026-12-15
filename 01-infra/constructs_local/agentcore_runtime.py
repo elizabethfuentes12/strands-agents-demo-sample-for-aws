@@ -55,7 +55,7 @@ class AgentCoreRuntime(Construct):
                         )
                     ),
                     entry_point=[entry_point],
-                    runtime="PYTHON_3_11",
+                    runtime="PYTHON_3_13",
                 )
             ),
             network_configuration=bedrockagentcore.CfnRuntime.NetworkConfigurationProperty(

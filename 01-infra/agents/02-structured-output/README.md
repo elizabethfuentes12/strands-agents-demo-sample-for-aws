@@ -34,7 +34,7 @@ Note that this demo does not define custom tools or hooks. It calls the model on
 ## Files
 
 - `agent.py`: the `EventLead` Pydantic model, the agent, and the AgentCore entrypoint that requests structured output.
-- `requirements.txt`: `bedrock-agentcore`, `strands-agents[otel]`, `aws-opentelemetry-distro`, `pydantic>=2.0`.
+- `requirements.txt`: `bedrock-agentcore`, `strands-agents[otel]`, `aws-opentelemetry-distro`, `pydantic`, pinned to exact versions.
 
 ## Events emitted
 

@@ -24,7 +24,7 @@ Each specialist is passed to the orchestrator via `as_tool(...)` with a routing 
 ## Files
 
 - `agent.py`: builds the specialists, wraps them as tools, orchestrates, and streams.
-- `requirements.txt`: `bedrock-agentcore`, `strands-agents[otel]`, `strands-agents-tools`, `aws-opentelemetry-distro`.
+- `requirements.txt`: `bedrock-agentcore`, `strands-agents[otel]`, `aws-opentelemetry-distro`, pinned to exact versions.
 
 ## Events emitted
 
