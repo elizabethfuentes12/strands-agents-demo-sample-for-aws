@@ -30,7 +30,7 @@ This entrypoint streams the loop events inline (a small local translator) rather
 
 - `agent.py`: agent, interrupt-aware entrypoint, and the resume path.
 - `tools.py`: `search_flights` and the interrupt-raising `book_flight`.
-- `requirements.txt`: `bedrock-agentcore`, `strands-agents[otel]`, `strands-agents-tools`, `aws-opentelemetry-distro`.
+- `requirements.txt`: `bedrock-agentcore`, `strands-agents[otel]`, `aws-opentelemetry-distro`, pinned to exact versions.
 
 ## Events emitted
 

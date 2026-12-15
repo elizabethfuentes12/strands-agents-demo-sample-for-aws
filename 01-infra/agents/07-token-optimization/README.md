@@ -27,7 +27,7 @@ Both rounds share a deterministic synthetic dataset (`tools.py` seeds `random.Ra
 
 - `agent.py`: the entrypoint that runs both rounds and emits the comparison.
 - `tools.py`: `naive_fetch_logs`, `fetch_logs_pointer`, `analyze_stored_logs`, plus the seeded log generator.
-- `requirements.txt`: `bedrock-agentcore`, `strands-agents[otel]`, `strands-agents-tools`, `aws-opentelemetry-distro`.
+- `requirements.txt`: `bedrock-agentcore`, `strands-agents[otel]`, `aws-opentelemetry-distro`, pinned to exact versions.
 
 ## Events emitted
 

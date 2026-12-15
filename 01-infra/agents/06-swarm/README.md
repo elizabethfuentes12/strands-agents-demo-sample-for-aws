@@ -30,7 +30,7 @@ This demo defines no custom tools and no hooks; the collaboration comes entirely
 ## Files
 
 - `agent.py`: builds the three-agent `Swarm`, streams the multi-agent events, and aggregates per-node metrics.
-- `requirements.txt`: `bedrock-agentcore`, `strands-agents[otel]`, `strands-agents-tools`, `aws-opentelemetry-distro`.
+- `requirements.txt`: `bedrock-agentcore`, `strands-agents[otel]`, `aws-opentelemetry-distro`, pinned to exact versions.
 
 ## Events emitted
 

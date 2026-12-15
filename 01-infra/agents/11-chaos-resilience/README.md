@@ -30,7 +30,7 @@ Each hook exposes a `drain()` method that returns queued insight events; the ent
 - `hooks.py`: `ChaosHook` (corrupts) and `ResilienceHook` (verifies and retries), plus the bounds constants (`SANE_TEMP_MIN_C`, `SANE_TEMP_MAX_C`, `CORRUPT_TEMP_C`).
 - `tools.py`: `geocode_place`, `climate_summary`, `wikipedia_summary` over real public APIs with caching and fallbacks.
 - `test_hooks.py`: pure-logic tests (no model, no AWS) that simulate the `AfterToolCallEvent` and assert that chaos corrupts the first climate result exactly once, ignores other tools, resilience retries on the impossible value and on an error status, passes a sane value untouched, and that the two-round end-to-end flow recovers. Run: `python test_hooks.py` or `pytest test_hooks.py`.
-- `requirements.txt`: `bedrock-agentcore`, `strands-agents[otel]`, `strands-agents-tools`, `aws-opentelemetry-distro`.
+- `requirements.txt`: `bedrock-agentcore`, `strands-agents[otel]`, `aws-opentelemetry-distro`, pinned to exact versions.
 
 ## Events emitted
 

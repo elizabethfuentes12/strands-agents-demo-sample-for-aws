@@ -1,5 +1,64 @@
-"""Custom tool for demo 01: a tiny offline AWS service catalog lookup."""
+"""Tools for demo 01: calculator, current time, and an offline AWS service catalog lookup."""
+import ast
+import math
+import operator
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
 from strands import tool
+
+_OPS = {
+    ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv,
+    ast.FloorDiv: operator.floordiv, ast.Mod: operator.mod, ast.Pow: operator.pow,
+    ast.USub: operator.neg, ast.UAdd: operator.pos,
+}
+_NAMES = {"pi": math.pi, "e": math.e}
+_FUNCS = {f: getattr(math, f) for f in ("sqrt", "sin", "cos", "tan", "log", "log10", "exp", "floor", "ceil")}
+_FUNCS.update(abs=abs, round=round)
+
+
+def _eval(node):
+    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+        return node.value
+    if isinstance(node, ast.BinOp) and type(node.op) in _OPS:
+        left, right = _eval(node.left), _eval(node.right)
+        if isinstance(node.op, ast.Pow) and abs(right) > 100:
+            raise ValueError("exponent too large")
+        return _OPS[type(node.op)](left, right)
+    if isinstance(node, ast.UnaryOp) and type(node.op) in _OPS:
+        return _OPS[type(node.op)](_eval(node.operand))
+    if isinstance(node, ast.Name) and node.id in _NAMES:
+        return _NAMES[node.id]
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in _FUNCS and not node.keywords:
+        return _FUNCS[node.func.id](*[_eval(a) for a in node.args])
+    raise ValueError("unsupported expression")
+
+
+@tool
+def calculator(expression: str) -> str:
+    """Evaluate an arithmetic expression, e.g. "23 * 47" or "pi * 42 ** 2".
+
+    Args:
+        expression: Arithmetic using + - * / // % **, pi, e, and sqrt/sin/cos/tan/log/log10/exp/floor/ceil/abs/round.
+    """
+    try:
+        return str(_eval(ast.parse(expression.replace("^", "**"), mode="eval").body))
+    except (SyntaxError, ValueError, TypeError, ZeroDivisionError, OverflowError) as exc:
+        return f"Error: cannot evaluate {expression!r} ({exc})."
+
+
+@tool
+def current_time(timezone_name: str = "UTC") -> str:
+    """Return the current date and time in ISO 8601 format.
+
+    Args:
+        timezone_name: IANA time zone, e.g. "UTC" or "Europe/Madrid".
+    """
+    try:
+        tz = timezone.utc if timezone_name.upper() == "UTC" else ZoneInfo(timezone_name)
+    except (ZoneInfoNotFoundError, ValueError):
+        return f"Error: unknown time zone {timezone_name!r}."
+    return datetime.now(tz).isoformat()
 
 # Small, static catalog so the demo works without network calls.
 _CATALOG = {

@@ -5,7 +5,7 @@
 #   KIOSK_PASSWORD='<strong-password>' ./deploy.sh
 #   AWS_PROFILE=my-profile KIOSK_PASSWORD='...' ./deploy.sh
 #
-# Prerequisites: AWS credentials, Python 3.11+, Node.js 20+, uv, AWS CDK v2.
+# Prerequisites: AWS credentials, Python 3.13+, Node.js 20+, uv, AWS CDK v2.
 # Bedrock model access required: Amazon Nova Pro (us.amazon.nova-pro-v1:0).
 set -euo pipefail
 
@@ -17,7 +17,7 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 # --- 1. Python venv (shared by both CDK apps) --------------------------------
 echo "==> [1/7] Python venv + dependencies"
 if [ ! -d "$ROOT/.venv" ]; then
-  uv venv "$ROOT/.venv" --python 3.11
+  uv venv "$ROOT/.venv" --python 3.13
 fi
 uv pip install --python "$ROOT/.venv/bin/python" -q \
   -r "$ROOT/01-infra/requirements.txt" \

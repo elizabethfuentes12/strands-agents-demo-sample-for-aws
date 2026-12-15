@@ -31,7 +31,7 @@ After the turn completes, the entrypoint calls `query_bookings()` and emits a `g
 
 - `agent.py`: agent, `TagVipBookings` hook, `trace_attributes`, and the entrypoint that emits ground truth.
 - `tools.py`: the travel tools plus the `_BOOKINGS` ledger and `query_bookings`.
-- `requirements.txt`: `bedrock-agentcore`, `strands-agents[otel]`, `strands-agents-tools`, `aws-opentelemetry-distro`.
+- `requirements.txt`: `bedrock-agentcore`, `strands-agents[otel]`, `aws-opentelemetry-distro`, pinned to exact versions.
 
 ## Events emitted
 
