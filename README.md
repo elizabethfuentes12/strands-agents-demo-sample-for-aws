@@ -14,17 +14,17 @@ Every demo runs on its own [Amazon Bedrock AgentCore Runtime](https://docs.aws.a
 
 | Demo | Category | What you see | Strands feature |
 |------|----------|--------------|-----------------|
-| [01 · Live Agent Loop](./agents/01-agent-loop/) | Fundamentals | The Reason → Tool → Respond loop animating in real time, with per-tool latency and token metrics | Tools, streaming, `result.metrics` |
-| [02 · Structured Output](./agents/02-structured-output/) | Fundamentals | Free text becomes a validated, typed record, field by field | `structured_output_model` + Pydantic |
-| [03 · Hooks: the Guardian](./agents/03-hooks-guardian/) | Safety & Control | Visitors try to talk the agent into dangerous actions; hooks block them with visible 🔴 cards | `BeforeToolCallEvent`, `cancel_tool` |
-| [04 · Human-in-the-loop](./agents/04-human-in-the-loop/) | Safety & Control | The agent searches flights alone but **freezes** before booking; you approve or reject | `tool_context.interrupt()` |
-| [05 · Agent X-Ray](./agents/05-observability/) | Observability | A travel agent instrumented to the bone: business attributes, per-tool latency, ground-truth ledger | OTEL traces, `trace_attributes`, hooks |
-| [06 · Live Swarm](./agents/06-swarm/) | Multi-agent | Researcher → analyst → writer collaborating, with animated handoffs and per-agent token cost | `Swarm`, multi-agent streaming |
-| [07 · Stop Wasting Tokens](./agents/07-token-optimization/) | Context engineering | The same question, two agents: ~27k tokens vs ~1.4k (−95%) on live meters | `agent.state`, `@tool(context=True)` |
-| [08 · Graph Pipeline](./agents/08-graph/) | Multi-agent | A deterministic DAG: brainstormer → (fact-checker + critic) → editor | `GraphBuilder`, parallel nodes |
-| [09 · Agents as Tools](./agents/09-agents-as-tools/) | Multi-agent | A concierge delegates to specialist agents called like functions | `agent.as_tool()` |
-| [10 · Memory Poisoning](./agents/10-memory-poisoning/) | Safety & Control | Plant a malicious note in turn 1, trigger it in turn 2; the tool boundary blocks exfiltration | `agent.state`, pure-function gate |
-| [11 · Chaos Testing](./agents/11-chaos-resilience/) | Safety & Control | Press play: the same question runs twice under injected chaos. Without the harness the agent reports garbage (999 °C); with it, a hook catches the impossible value and retries | `AfterToolCallEvent`, `event.retry` |
+| [01 · Live Agent Loop](./01-infra/agents/01-agent-loop/) | Fundamentals | The Reason → Tool → Respond loop animating in real time, with per-tool latency and token metrics | Tools, streaming, `result.metrics` |
+| [02 · Structured Output](./01-infra/agents/02-structured-output/) | Fundamentals | Free text becomes a validated, typed record, field by field | `structured_output_model` + Pydantic |
+| [03 · Hooks: the Guardian](./01-infra/agents/03-hooks-guardian/) | Safety & Control | Visitors try to talk the agent into dangerous actions; hooks block them with visible 🔴 cards | `BeforeToolCallEvent`, `cancel_tool` |
+| [04 · Human-in-the-loop](./01-infra/agents/04-human-in-the-loop/) | Safety & Control | The agent searches flights alone but **freezes** before booking; you approve or reject | `tool_context.interrupt()` |
+| [05 · Agent X-Ray](./01-infra/agents/05-observability/) | Observability | A travel agent instrumented to the bone: business attributes, per-tool latency, ground-truth ledger | OTEL traces, `trace_attributes`, hooks |
+| [06 · Live Swarm](./01-infra/agents/06-swarm/) | Multi-agent | Researcher → analyst → writer collaborating, with animated handoffs and per-agent token cost | `Swarm`, multi-agent streaming |
+| [07 · Stop Wasting Tokens](./01-infra/agents/07-token-optimization/) | Context engineering | The same question, two agents: ~27k tokens vs ~1.4k (−95%) on live meters | `agent.state`, `@tool(context=True)` |
+| [08 · Graph Pipeline](./01-infra/agents/08-graph/) | Multi-agent | A deterministic DAG: brainstormer → (fact-checker + critic) → editor | `GraphBuilder`, parallel nodes |
+| [09 · Agents as Tools](./01-infra/agents/09-agents-as-tools/) | Multi-agent | A concierge delegates to specialist agents called like functions | `agent.as_tool()` |
+| [10 · Memory Poisoning](./01-infra/agents/10-memory-poisoning/) | Safety & Control | Plant a malicious note in turn 1, trigger it in turn 2; the tool boundary blocks exfiltration | `agent.state`, pure-function gate |
+| [11 · Chaos Testing](./01-infra/agents/11-chaos-resilience/) | Safety & Control | Press play: the same question runs twice under injected chaos. Without the harness the agent reports garbage (999 °C); with it, a hook catches the impossible value and retries | `AfterToolCallEvent`, `event.retry` |
 | 🤖 Robots | (placeholder) | Space reserved for a live-robot video: the same agent loop driving physical hardware | N/A |
 
 ## Input guardrails
@@ -40,7 +40,7 @@ Every demo applies a lightweight, deterministic input filter before the prompt r
 
 Demos **03 · Hooks: the Guardian** and **10 · Memory Poisoning** are attack demos: their scope/jailbreak/extraction rules are intentionally off so visitors can send adversarial prompts and watch the *actual* defense mechanisms (hooks and tool-boundary gates) do the blocking.
 
-When a prompt is blocked, a refusal message streams to the **chat** (trilingual EN/ES/PT) and a `guardrail_blocked` card appears in the Insights panel. The model is never called. Implementation: [`agents/common/guardrails.py`](./agents/common/guardrails.py).
+When a prompt is blocked, a refusal message streams to the **chat** (trilingual EN/ES/PT) and a `guardrail_blocked` card appears in the Insights panel. The model is never called. Implementation: [`01-infra/agents/common/guardrails.py`](./01-infra/agents/common/guardrails.py).
 
 ## Architecture
 
@@ -50,7 +50,7 @@ The browser publishes a prompt to AppSync Events on `inbox/<demo>/<session>`. Ap
 
 ### How the agents deploy: one CDK app, many stacks
 
-There is a single CDK app (`infra/app.py`), yet the account ends up with one CloudFormation stack per demo. The app iterates over a `DEMOS` list (11 entries) and instantiates a `DemoStack` for each one, on top of a shared `BaseStack`. See [`infra/app.py:22-47`](./infra/app.py):
+There is a single CDK app (`01-infra/app.py`), yet the account ends up with one CloudFormation stack per demo. The app iterates over a `DEMOS` list (11 entries) and instantiates a `DemoStack` for each one, on top of a shared `BaseStack`. See [`01-infra/app.py`](./01-infra/app.py):
 
 ```python
 base = BaseStack(app, "StrandsDemosBaseStack", env=env)
@@ -96,7 +96,7 @@ Before you deploy, make sure you have all of the following. `deploy.sh` uses eve
 **AWS account setup**
 
 - **Credentials configured** for the target account, for example via `aws configure`, `AWS_PROFILE`, or SSO. Confirm with `aws sts get-caller-identity`.
-- **Amazon Bedrock model access** — Nova Pro works immediately with no setup. For Claude Sonnet (the second model option in the UI), Anthropic requires a one-time first invocation from a user with AWS Marketplace permissions before the model is available account-wide. Open the [Bedrock Model Catalog](https://us-east-1.console.aws.amazon.com/bedrock/home#/models), select **Anthropic → Claude Sonnet 4.6**, choose the **US** inference profile, and send a test message in the playground. This enables Claude for all users in the account. The CDK role already has `aws-marketplace:Subscribe` for automatic re-enablement on future invocations. To use a different default model, set `MODEL_ID` at deploy time.
+- **Amazon Bedrock model access** — Nova 2 Lite is the default model. For Claude Sonnet (the second model option in the UI), Anthropic requires a one-time first invocation from a user with AWS Marketplace permissions before the model is available account-wide. Open the [Bedrock Model Catalog](https://us-east-1.console.aws.amazon.com/bedrock/home#/models), select **Anthropic → Claude Sonnet 4.6**, choose the **US** inference profile, and send a test message in the playground. This enables Claude for all users in the account. The CDK role already has `aws-marketplace:Subscribe` for automatic re-enablement on future invocations. To use a different default model, set `MODEL_ID` at deploy time.
 - **Region.** The stacks default to `us-east-1`. Override with `AWS_REGION` (used by `deploy.sh`).
 - **CDK bootstrap.** The environment must be bootstrapped for CDK v2. `deploy.sh` checks for the `CDKToolkit` stack and runs `cdk bootstrap` automatically if it is missing.
 - **IAM permissions** to create the resources these stacks use: Amazon Bedrock AgentCore, AWS AppSync, AWS Lambda, Amazon Cognito, Amazon S3, Amazon CloudFront, AWS IAM, AWS CloudFormation, and AWS Systems Manager Parameter Store.
@@ -118,18 +118,18 @@ All commands below start from the repository root. Each step opens with a `cd` b
 python3 -m venv .venv && source .venv/bin/activate
 
 # 1. Infra (all stacks: Cognito + AppSync Events + one stack per demo)
-uv pip install -r infra/requirements.txt
-(cd infra && cdk deploy --all --require-approval never)
+uv pip install -r 01-infra/requirements.txt
+(cd 01-infra && npx cdk deploy --all --require-approval never)
 
 # 2. Create the kiosk user (use the User Pool id from the stack outputs)
 aws cognito-idp admin-create-user --user-pool-id <pool-id> --username kiosk --message-action SUPPRESS
 aws cognito-idp admin-set-user-password --user-pool-id <pool-id> --username kiosk --password '<password>' --permanent
 
 # 3. Web app: fill web/.env.local with the stack outputs, then run it locally
-(cd web && npm install && npm run dev)
+(cd 02-frontend/web && npm install && npm run dev)
 
 # 4. Smoke test the full pipeline (run from the repository root)
-python scripts/smoke_test.py agent-loop "What is 23*47?"
+AWS_PROFILE=<profile> KIOSK_PASSWORD='<password>' python 01-infra/scripts/smoke_test.py agent-loop "What is 23*47?"
 ```
 
 Wrapping the `cd` in parentheses runs it in a subshell, so the directory change is scoped to that one command and you return to the repository root automatically.
@@ -144,8 +144,8 @@ All rates below are **US East (N. Virginia), on-demand, as published on the AWS 
 |-----------|------------------|------------------|-----------------|
 | 🧠 **AgentCore Runtime** (CPU) | active CPU, per second; I/O wait is free | `$0.0895` / vCPU-hour | [AgentCore pricing](https://aws.amazon.com/bedrock/agentcore/pricing/) |
 | 🧠 **AgentCore Runtime** (memory) | peak memory, billed until the session ends | `$0.00945` / GB-hour | [AgentCore pricing](https://aws.amazon.com/bedrock/agentcore/pricing/) |
-| 🤖 **Amazon Nova Pro** (input) | prompt tokens sent to the model | `$0.00092` / 1K tokens | [Bedrock pricing](https://aws.amazon.com/bedrock/pricing/) |
-| 🤖 **Amazon Nova Pro** (output) | tokens the model generates | `$0.00368` / 1K tokens | [Bedrock pricing](https://aws.amazon.com/bedrock/pricing/) |
+| 🤖 **Amazon Nova 2 Lite** (input) | prompt tokens sent to the model | `$0.00033` / 1K tokens | [Bedrock pricing](https://aws.amazon.com/bedrock/pricing/) |
+| 🤖 **Amazon Nova 2 Lite** (output) | tokens the model generates | `$0.00275` / 1K tokens | [Bedrock pricing](https://aws.amazon.com/bedrock/pricing/) |
 | 🔌 **AWS AppSync Events** | pub/sub operations + connection time | `$1.00` / M ops · `$0.08` / M conn-min | [AppSync pricing](https://aws.amazon.com/appsync/pricing/) |
 | 🔑 **Amazon Cognito** | monthly active users | one kiosk user is well within the free tier | [Cognito pricing](https://aws.amazon.com/cognito/pricing/) |
 | 🌐 **S3 + CloudFront** (static site) | storage + egress | pennies/month at booth traffic; first 1 TB CloudFront egress free | [S3](https://aws.amazon.com/s3/pricing/) · [CloudFront](https://aws.amazon.com/cloudfront/pricing/) |
@@ -153,7 +153,7 @@ All rates below are **US East (N. Virginia), on-demand, as published on the AWS 
 
 **Worked example, a modest booth/community month of ~1,000 interactions** (assumptions stated so you can re-run the math): ~2,500 input + ~400 output tokens and ~5 seconds of active runtime per interaction.
 
-- Nova Pro tokens: `1,000 × 2,500/1,000 × $0.00092` (input) + `1,000 × 400/1,000 × $0.00368` (output) ≈ **$2.30 + $1.47 = $3.77**
+- Nova 2 Lite tokens: `1,000 × 2,500/1,000 × $0.00033` (input) + `1,000 × 400/1,000 × $0.00275` (output) ≈ **$0.83 + $1.10 = $1.93**
 - AgentCore Runtime CPU: `1 vCPU × 5s × 1,000 = 5,000 vCPU-s = 1.39 vCPU-h × $0.0895` ≈ **$0.12**
 - AgentCore Runtime memory: `0.5 GB × 5s × 1,000 = 2,500 GB-s = 0.69 GB-h × $0.00945` ≈ **$0.01** (see caveat below)
 - AppSync Events: ~1 inbound + ~30 outbound events + connect/subscribe per interaction → tens of thousands of operations at $1/million ≈ **< $0.10**
@@ -180,18 +180,18 @@ Still stuck? Open an issue in this repository, or check the [Strands Agents docu
 ## Project layout
 
 ```
-infra/       CDK app: base stack (Cognito, AppSync Events, dispatcher) + one stack per demo
-web-infra/   Standalone CDK app: static web hosting (private S3 + CloudFront/OAC)
-agents/      One directory per demo + common/ (event protocol, streaming helpers)
-web/         React + Vite SPA (chat, insights panel, EN/ES/PT, Strands dark theme)
-scripts/     deployment package builder + end-to-end smoke tests
+01-infra/            CDK app: base stack (Cognito, AppSync Events, dispatcher) + one stack per demo
+01-infra/agents/     One directory per demo + common/ (event protocol, streaming helpers)
+01-infra/scripts/    deployment package builder + end-to-end smoke tests
+02-frontend/         Standalone CDK app: static web hosting (private S3 + CloudFront/OAC)
+02-frontend/web/    React + Vite SPA (chat, insights panel, EN/ES/PT, Strands dark theme)
 ```
 
-The web hosting is a **separate CDK app** (`web-infra/`) so the public site can be
+The web hosting is a **separate CDK app** (`02-frontend/`) so the public site can be
 deployed and torn down independently of the agent runtimes:
 
 ```bash
-cd web-infra && cdk deploy    # after web/.env.local exists (see deploy.sh)
+cd 02-frontend && npx cdk deploy    # after 02-frontend/web/.env.local exists (see deploy.sh)
 ```
 
 ## Credits

@@ -2,7 +2,7 @@
 
 One directory per demo, each a self-contained [Strands Agents](https://strandsagents.com/) app that runs on its own [Amazon Bedrock AgentCore Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html).
 
-Every numbered folder (`01-agent-loop` through `11-chaos-resilience`) is a single demo with its own runtime, deployed as its own CloudFormation stack by the CDK app in [`infra/`](../infra/). This gives each demo fault isolation: if one breaks, the others keep working (see the [root README](../README.md)). The `common/` folder holds the shared event protocol every agent speaks.
+Every numbered folder (`01-agent-loop` through `11-chaos-resilience`) is a single demo with its own runtime, deployed as its own CloudFormation stack by the CDK app in [`01-infra/`](../). This gives each demo fault isolation: if one breaks, the others keep working (see the [root README](../../README.md)). The `common/` folder holds the shared event protocol every agent speaks.
 
 ## The 11 demos
 
@@ -39,7 +39,7 @@ A few demos add their own local tests: `test_gate.py` (demo 10) and `test_hooks.
 Every entrypoint follows the same shape. Taking [`03-hooks-guardian/agent.py`](./03-hooks-guardian/agent.py) as the reference:
 
 - It creates a `BedrockAgentCoreApp()` and decorates an async `invoke(payload, context=None)` function with `@app.entrypoint`.
-- It reads the model id from `MODEL_ID` (default `us.amazon.nova-pro-v1:0`) and builds a Strands `Agent` with a `system_prompt` and `tools`.
+- It reads the model id from `MODEL_ID` (default `us.amazon.nova-2-lite-v1:0`) and builds a Strands `Agent` with a `system_prompt` and `tools`.
 - The agent is cached per session and rebuilt when `context.session_id` changes, so multi-turn conversations reuse the same AgentCore session and keep their memory.
 - It reads `prompt` from the payload, streams demo-protocol events by delegating to `stream_agent_events(...)` from [`common/streaming.py`](./common/), and JSON-encodes each event before yielding it.
 - It emits an `error` event on failure and always ends with a `done` event.

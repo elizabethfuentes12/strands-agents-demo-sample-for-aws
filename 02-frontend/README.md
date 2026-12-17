@@ -1,58 +1,19 @@
+# 02-frontend
 
-# Welcome to your CDK Python project!
+CDK app that hosts the kiosk SPA (`web/`) on a private S3 bucket behind CloudFront with OAC.
 
-This is a blank project for CDK development with Python.
+## How do I synthesize and test the web hosting stack?
 
-The `cdk.json` file tells the CDK Toolkit how to execute your app.
+Prerequisites: Python 3.13, [uv](https://docs.astral.sh/uv/), Node.js 20+, and `web/.env.local` filled from the 01-infra stack outputs (`deploy.sh` writes it).
 
-This project is set up like a standard Python project.  The initialization
-process also creates a virtualenv within this project, stored under the `.venv`
-directory.  To create the virtualenv it assumes that there is a `python3`
-(or `python` for Windows) executable in your path with access to the `venv`
-package. If for any reason the automatic creation of the virtualenv fails,
-you can create the virtualenv manually.
+```bash
+# From the repository root: cdk.json runs ../.venv/bin/python app.py
+uv venv .venv --python 3.13 && source .venv/bin/activate
+uv pip install -r 02-frontend/requirements.txt -r 02-frontend/requirements-dev.txt
 
-To manually create a virtualenv on MacOS and Linux:
-
-```
-$ python3 -m venv .venv
+cd 02-frontend
+npx cdk synth        # runs npm install and npm run build in web/
+python -m pytest tests -q
 ```
 
-After the init process completes and the virtualenv is created, you can use the following
-step to activate your virtualenv.
-
-```
-$ source .venv/bin/activate
-```
-
-If you are a Windows platform, you would activate the virtualenv like this:
-
-```
-% .venv\Scripts\activate.bat
-```
-
-Once the virtualenv is activated, you can install the required dependencies.
-
-```
-$ pip install -r requirements.txt
-```
-
-At this point you can now synthesize the CloudFormation template for this code.
-
-```
-$ cdk synth
-```
-
-To add additional dependencies, for example other CDK libraries, just add
-them to your `requirements.txt` file and rerun the `python -m pip install -r requirements.txt`
-command.
-
-## Useful commands
-
- * `cdk ls`          list all stacks in the app
- * `cdk synth`       emits the synthesized CloudFormation template
- * `cdk deploy`      deploy this stack to your default AWS account/region
- * `cdk diff`        compare deployed stack with current state
- * `cdk docs`        open CDK documentation
-
-Enjoy!
+To deploy, use `./deploy.sh` from the repository root (see the [root README](../README.md)).
