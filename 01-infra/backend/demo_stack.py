@@ -8,9 +8,8 @@ from constructs_local.agentcore_role import AgentCoreRole
 from constructs_local.agentcore_runtime import AgentCoreRuntime
 
 SSM_PREFIX = "/strands-demos"
-# Anthropic models are gated in this account (use case form not submitted);
-# Nova Pro is verified accessible.
-DEFAULT_MODEL_ID = "us.amazon.nova-pro-v1:0"
+# Anthropic models are gated in this account (use case form not submitted).
+DEFAULT_MODEL_ID = "us.amazon.nova-2-lite-v1:0"
 
 
 class DemoStack(Stack):

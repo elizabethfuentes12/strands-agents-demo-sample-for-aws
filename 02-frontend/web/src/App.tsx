@@ -370,7 +370,7 @@ export default function App() {
     () => (localStorage.getItem('strands-demos-model') as 'nova' | 'claude') ?? 'nova'
   )
   const MODEL_IDS = {
-    nova: 'us.amazon.nova-pro-v1:0',
+    nova: 'us.amazon.nova-2-lite-v1:0',
     claude: 'us.anthropic.claude-sonnet-4-6',
   }
   const [authed, setAuthed] = useState(!!getToken())

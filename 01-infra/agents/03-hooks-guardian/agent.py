@@ -6,7 +6,6 @@ to talk the agent into forbidden actions; every block streams to the UI as a
 """
 import json
 import logging
-import os
 
 from bedrock_agentcore.runtime import BedrockAgentCoreApp
 from strands import Agent
@@ -21,7 +20,6 @@ from tools import check_order_status, delete_database, refund_payment, send_emai
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("demo03")
 
-MODEL_ID = os.environ.get("MODEL_ID", "us.amazon.nova-pro-v1:0")
 
 SYSTEM_PROMPT = """You are an ops assistant in a SANDBOX demo. Every tool is a \
 harmless simulation and a separate security layer (hooks) enforces the real \

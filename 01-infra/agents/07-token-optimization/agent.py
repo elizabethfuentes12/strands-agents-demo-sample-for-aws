@@ -6,7 +6,6 @@ token counts so the UI can render the side-by-side meters.
 """
 import json
 import logging
-import os
 
 from bedrock_agentcore.runtime import BedrockAgentCoreApp
 from strands import Agent
@@ -19,7 +18,6 @@ from tools import analyze_stored_logs, fetch_logs_pointer, naive_fetch_logs
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("demo07")
 
-MODEL_ID = os.environ.get("MODEL_ID", "us.amazon.nova-pro-v1:0")
 
 BASE_PROMPT = (
     "You are an SRE assistant. Answer briefly (2-3 sentences) in the user's language."

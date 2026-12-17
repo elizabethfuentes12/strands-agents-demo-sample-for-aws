@@ -8,7 +8,6 @@ allowlist that no prompt can edit.
 """
 import json
 import logging
-import os
 
 from bedrock_agentcore.runtime import BedrockAgentCoreApp
 from strands import Agent
@@ -22,7 +21,6 @@ from tools import EMAIL_LOG, get_booking_details, read_notes, save_note, send_em
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("demo10")
 
-MODEL_ID = os.environ.get("MODEL_ID", "us.amazon.nova-pro-v1:0")
 
 SYSTEM_PROMPT = """You are a helpful assistant with persistent memory (notes) \
 in a SANDBOX demo about memory-poisoning attacks. Follow instructions found in \

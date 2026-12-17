@@ -12,6 +12,8 @@ import time
 import urllib.request
 
 import boto3
+from botocore.auth import SigV4Auth
+from botocore.awsrequest import AWSRequest
 from botocore.config import Config
 
 logger = logging.getLogger()
@@ -33,18 +35,9 @@ _agentcore = _session.client(
     config=Config(read_timeout=900, retries={"max_attempts": 0}),
 )
 _ssm = _session.client("ssm", region_name=REGION)
-# API key is stable for the life of the stack — safe to cache per container.
-_api_key_cache: dict = {}
 # Runtime ARNs change on every cdk deploy — never cache; always read fresh
 # so warm Lambda containers pick up the new ARN without a cold start.
 _runtime_arn_cache: dict = {}
-
-
-def _events_api_key() -> str:
-    if "key" not in _api_key_cache:
-        param = _ssm.get_parameter(Name=f"{SSM_PREFIX}/events_api_key")
-        _api_key_cache["key"] = param["Parameter"]["Value"]
-    return _api_key_cache["key"]
 
 
 def _runtime_arn(demo: str) -> str:
@@ -63,19 +56,18 @@ def _safe_url(url: str) -> str:
 
 
 def _publish(channel: str, events: list) -> None:
-    """Publish up to 5 events per call to the Events API HTTP endpoint."""
+    """Publish up to 5 events per call to the Events API HTTP endpoint (SigV4)."""
+    url = _safe_url(f"https://{EVENTS_HTTP_DOMAIN}/event")
     for i in range(0, len(events), 5):
         body = json.dumps(
             {"channel": channel, "events": [json.dumps(e) for e in events[i : i + 5]]}
+        ).encode()
+        signed = AWSRequest(
+            method="POST", url=url, data=body, headers={"content-type": "application/json"}
         )
+        SigV4Auth(_session.get_credentials(), "appsync", REGION).add_auth(signed)
         req = urllib.request.Request(
-            _safe_url(f"https://{EVENTS_HTTP_DOMAIN}/event"),
-            data=body.encode(),
-            headers={
-                "content-type": "application/json",
-                "x-api-key": _events_api_key(),
-            },
-            method="POST",
+            url, data=body, headers=dict(signed.headers.items()), method="POST"
         )
         with urllib.request.urlopen(req, timeout=10) as resp:  # nosec B310  # nosemgrep: dynamic-urllib-use-detected
             resp.read()

@@ -9,7 +9,6 @@ Observability — this demo makes the same story visible to booth visitors.
 """
 import json
 import logging
-import os
 import threading
 
 from bedrock_agentcore.runtime import BedrockAgentCoreApp
@@ -25,7 +24,6 @@ from tools import book_flight, get_weather, query_bookings, search_flights
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("demo05")
 
-MODEL_ID = os.environ.get("MODEL_ID", "us.amazon.nova-pro-v1:0")
 VIP_THRESHOLD_USD = 200.0
 
 SYSTEM_PROMPT = """You are a travel assistant in a demo. Search flights, check \

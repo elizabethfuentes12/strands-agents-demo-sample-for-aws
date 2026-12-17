@@ -1,6 +1,6 @@
 """Model factory for demo agents.
 
-Nova Pro uses the us. cross-region inference profile (US regions only).
+Nova 2 Lite uses the us. cross-region inference profile (US regions only).
 Claude Sonnet 4.6 also uses the us. profile with interleaved thinking enabled
 so reasoning is visible in the Insights panel. The us. prefix keeps routing
 within US regions where the interleaved-thinking beta is supported.
@@ -11,8 +11,8 @@ from strands.models import BedrockModel
 
 REGION = os.environ.get("AWS_REGION", "us-east-1")
 
-# Default model: Nova Pro via us. cross-region inference profile.
-DEFAULT_MODEL_ID = os.environ.get("MODEL_ID", "us.amazon.nova-pro-v1:0")
+# Default model: Nova 2 Lite via us. cross-region inference profile.
+DEFAULT_MODEL_ID = os.environ.get("MODEL_ID", "us.amazon.nova-2-lite-v1:0")
 
 # Claude Sonnet 4.6 — us. inference profile so interleaved thinking beta works.
 CLAUDE_MODEL_ID = "us.anthropic.claude-sonnet-4-6"

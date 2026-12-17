@@ -6,7 +6,6 @@ visitor's question. Handoffs and per-node activity stream to the UI as
 """
 import json
 import logging
-import os
 
 from bedrock_agentcore.runtime import BedrockAgentCoreApp
 from strands import Agent
@@ -20,7 +19,6 @@ from streaming import _ThinkingSplitter
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("demo06")
 
-MODEL_ID = os.environ.get("MODEL_ID", "us.amazon.nova-pro-v1:0")
 
 POLICY = guardrails.Policy(topic="how a multi-agent swarm collaborates")
 

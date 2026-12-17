@@ -2,6 +2,9 @@
 from aws_cdk import Stack, aws_iam as iam
 from constructs import Construct
 
+# Models the browser can select (see agents/common/models.py).
+BEDROCK_MODEL_IDS = ["amazon.nova-2-lite-v1:0", "anthropic.claude-sonnet-4-6"]
+
 
 class AgentCoreRole(Construct):
     def __init__(self, scope: Construct, construct_id: str, *, demo_id: str) -> None:
@@ -23,11 +26,9 @@ class AgentCoreRole(Construct):
             iam.PolicyStatement(
                 actions=["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"],
                 resources=[
-                    # Cross-region inference profiles route to multiple regions —
-                    # us.* routes to us-east-1, us-east-2, us-west-2.
-                    "arn:aws:bedrock:*::foundation-model/*",
-                    f"arn:aws:bedrock:*:{stack.account}:inference-profile/*",
-                    "arn:aws:bedrock:*::inference-profile/*",
+                    # us.* profiles route across US regions, so foundation-model ARNs use a region wildcard.
+                    *[f"arn:aws:bedrock:*::foundation-model/{m}" for m in BEDROCK_MODEL_IDS],
+                    *[f"arn:aws:bedrock:*:{stack.account}:inference-profile/us.{m}" for m in BEDROCK_MODEL_IDS],
                 ],
             )
         )

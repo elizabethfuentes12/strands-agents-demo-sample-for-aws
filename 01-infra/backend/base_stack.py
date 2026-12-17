@@ -9,7 +9,6 @@ agent's typed events back to the out channel.
 from aws_cdk import (
     CfnOutput,
     Duration,
-    Expiration,
     RemovalPolicy,
     Stack,
     aws_appsync as appsync,
@@ -51,11 +50,17 @@ class BaseStack(Stack):
             "Dispatcher",
             function_name="strands-demos-dispatcher",
             runtime=_lambda.Runtime.PYTHON_3_12,
+            architecture=_lambda.Architecture.ARM_64,
             handler="lambda_function.lambda_handler",
             code=_lambda.Code.from_asset("lambdas/dispatcher"),
             timeout=Duration.minutes(15),
             memory_size=512,
-            log_retention=logs.RetentionDays.ONE_WEEK,
+            log_group=logs.LogGroup(
+                self,
+                "DispatcherLogs",
+                retention=logs.RetentionDays.ONE_WEEK,
+                removal_policy=RemovalPolicy.DESTROY,
+            ),
         )
         # Scope InvokeAgentRuntime to runtimes in this account/region whose name
         # starts with "strands_demo_" — avoids resources=["*"] without a
@@ -85,21 +90,15 @@ class BaseStack(Stack):
             authorization_type=appsync.AppSyncAuthorizationType.USER_POOL,
             cognito_config=appsync.AppSyncCognitoConfig(user_pool=user_pool),
         )
-        # API key for the dispatcher's publishes to `out`, stored in SSM.
-        # NOTE: AppSync API keys expire (365 days max) — rotate on redeploy.
-        api_key_provider = appsync.AppSyncAuthProvider(
-            authorization_type=appsync.AppSyncAuthorizationType.API_KEY,
-            api_key_config=appsync.AppSyncApiKeyConfig(
-                description="Dispatcher publish key",
-                expires=Expiration.after(Duration.days(365)),
-            ),
+        iam_provider = appsync.AppSyncAuthProvider(
+            authorization_type=appsync.AppSyncAuthorizationType.IAM,
         )
         api = appsync.EventApi(
             self,
             "EventsApi",
             api_name="strands-demos-events",
             authorization_config=appsync.EventApiAuthConfig(
-                auth_providers=[user_pool_provider, api_key_provider],
+                auth_providers=[user_pool_provider, iam_provider],
                 connection_auth_mode_types=[
                     appsync.AppSyncAuthorizationType.USER_POOL,
                 ],
@@ -129,23 +128,16 @@ class BaseStack(Stack):
             ),
         )
 
-        # out: dispatcher publishes agent events (API key from SSM);
-        # browser subscribes (Cognito JWT).
+        # out: dispatcher publishes agent events (IAM); browser subscribes (Cognito JWT).
         api.add_channel_namespace(
             "out",
             channel_namespace_name="out",
             authorization_config=appsync.NamespaceAuthConfig(
-                publish_auth_mode_types=[appsync.AppSyncAuthorizationType.API_KEY],
+                publish_auth_mode_types=[appsync.AppSyncAuthorizationType.IAM],
                 subscribe_auth_mode_types=[appsync.AppSyncAuthorizationType.USER_POOL],
             ),
         )
-        api_key_param = ssm.StringParameter(
-            self,
-            "ParamEventsApiKey",
-            parameter_name=f"{SSM_PREFIX}/events_api_key",
-            string_value=api.api_keys["Default"].attr_api_key,
-        )
-        api_key_param.grant_read(dispatcher)
+        api.grant_publish(dispatcher)
 
         dispatcher.add_environment("EVENTS_HTTP_DOMAIN", api.http_dns)
         dispatcher.add_environment("SSM_PREFIX", SSM_PREFIX)

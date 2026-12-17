@@ -7,7 +7,6 @@ desk with specialized departments.
 """
 import json
 import logging
-import os
 
 from bedrock_agentcore.runtime import BedrockAgentCoreApp
 from strands import Agent
@@ -20,7 +19,6 @@ from streaming import stream_agent_events
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("demo09")
 
-MODEL_ID = os.environ.get("MODEL_ID", "us.amazon.nova-pro-v1:0")
 
 ORCHESTRATOR_PROMPT = """You are the front-desk concierge of an AWS demo booth. \
 Delegate every question to the right specialist tool: aws_expert for AWS/cloud \

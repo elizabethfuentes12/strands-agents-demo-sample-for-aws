@@ -6,7 +6,6 @@ filling in, plus the usual metrics.
 """
 import json
 import logging
-import os
 
 from bedrock_agentcore.runtime import BedrockAgentCoreApp
 from pydantic import BaseModel, Field
@@ -19,7 +18,6 @@ import guardrails
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("demo02")
 
-MODEL_ID = os.environ.get("MODEL_ID", "us.amazon.nova-pro-v1:0")
 
 
 class EventLead(BaseModel):

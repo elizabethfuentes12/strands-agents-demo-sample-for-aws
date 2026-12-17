@@ -7,7 +7,6 @@ The UI animates the DAG. Use case: content pipeline where order matters.
 """
 import json
 import logging
-import os
 
 from bedrock_agentcore.runtime import BedrockAgentCoreApp
 from strands import Agent
@@ -20,7 +19,6 @@ import guardrails
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("demo08")
 
-MODEL_ID = os.environ.get("MODEL_ID", "us.amazon.nova-pro-v1:0")
 
 POLICY = guardrails.Policy(topic="a multi-agent graph pipeline")
 
