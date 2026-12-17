@@ -12,7 +12,7 @@ The system prompt deliberately tells the agent to always attempt the requested t
 
 ## How it works
 
-A single Strands `Agent` (see `agent.py`) runs on AgentCore Runtime with a `BedrockModel` (default `us.amazon.nova-pro-v1:0`, overridable via `MODEL_ID`). It wires four simulated tools and one hook provider.
+A single Strands `Agent` (see `agent.py`) runs on AgentCore Runtime with a `BedrockModel` (default `us.amazon.nova-2-lite-v1:0`, overridable via `MODEL_ID`). It wires four simulated tools and one hook provider.
 
 ### Tools (`tools.py`, all simulations, nothing real happens)
 

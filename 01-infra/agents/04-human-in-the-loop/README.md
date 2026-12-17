@@ -8,7 +8,7 @@ This safety and control demo puts a human checkpoint inside the agent loop. The 
 
 ## How it works
 
-A single Strands `Agent` (see `agent.py`) runs on AgentCore Runtime with a `BedrockModel` (default `us.amazon.nova-pro-v1:0`, overridable via `MODEL_ID`) and two tools from `tools.py`:
+A single Strands `Agent` (see `agent.py`) runs on AgentCore Runtime with a `BedrockModel` (default `us.amazon.nova-2-lite-v1:0`, overridable via `MODEL_ID`) and two tools from `tools.py`:
 
 - `search_flights(origin, destination, date)`: returns three simulated offers.
 - `book_flight(offer_id, price_usd, tool_context)`: declared with `@tool(context=True)` so it receives the Strands `tool_context`. Instead of booking immediately, it calls `tool_context.interrupt("booking-approval", reason={...})`. This pauses the whole agent loop and surfaces an interrupt with the offer id and price.

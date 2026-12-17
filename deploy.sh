@@ -6,7 +6,7 @@
 #   AWS_PROFILE=my-profile KIOSK_PASSWORD='...' ./deploy.sh
 #
 # Prerequisites: AWS credentials, Python 3.13+, Node.js 20+, uv, AWS CDK v2.
-# Bedrock model access required: Amazon Nova Pro (us.amazon.nova-pro-v1:0).
+# Bedrock model access required: Amazon Nova 2 Lite (us.amazon.nova-2-lite-v1:0).
 set -euo pipefail
 
 REGION="${AWS_REGION:-us-east-1}"

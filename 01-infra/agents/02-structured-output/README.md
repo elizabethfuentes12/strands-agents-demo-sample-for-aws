@@ -10,7 +10,7 @@ This fundamentals demo turns a visitor's free-form introduction into a validated
 
 ## How it works
 
-A single Strands `Agent` (see `agent.py`) runs on AgentCore Runtime with a `BedrockModel` (default `us.amazon.nova-pro-v1:0`, overridable via `MODEL_ID`). It uses the Strands structured-output feature: the entrypoint calls
+A single Strands `Agent` (see `agent.py`) runs on AgentCore Runtime with a `BedrockModel` (default `us.amazon.nova-2-lite-v1:0`, overridable via `MODEL_ID`). It uses the Strands structured-output feature: the entrypoint calls
 
 ```python
 result = await agent.invoke_async(prompt, structured_output_model=EventLead)

@@ -10,7 +10,7 @@ This is the fundamentals demo. It makes the core Strands agent loop visible: the
 
 ## How it works
 
-A single Strands `Agent` (see `agent.py`) runs on Amazon Bedrock AgentCore Runtime. It is built with a `BedrockModel` whose id comes from the `MODEL_ID` environment variable. When deployed by this stack that variable is set to `us.amazon.nova-pro-v1:0` (see `01-infra/backend/demo_stack.py`), the same model every demo uses. The agent has three tools:
+A single Strands `Agent` (see `agent.py`) runs on Amazon Bedrock AgentCore Runtime. It is built with a `BedrockModel` whose id comes from the `MODEL_ID` environment variable. When deployed by this stack that variable is set to `us.amazon.nova-2-lite-v1:0` (see `01-infra/backend/demo_stack.py`), the same model every demo uses. The agent has three tools:
 
 - `calculator` (defined in `tools.py`, safe AST-based arithmetic, no `eval`)
 - `current_time` (defined in `tools.py`)

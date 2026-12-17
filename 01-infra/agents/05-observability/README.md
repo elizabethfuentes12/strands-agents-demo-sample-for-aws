@@ -10,7 +10,7 @@ On AgentCore, the OpenTelemetry (OTEL) traces this agent emits also flow automat
 
 ## How it works
 
-A single Strands `Agent` (see `agent.py`) runs on AgentCore Runtime with a `BedrockModel` (default `us.amazon.nova-pro-v1:0`, overridable via `MODEL_ID`). It is created with `trace_attributes={"session.id": session_id}` so traces carry the session, and it wires three tools plus one hook.
+A single Strands `Agent` (see `agent.py`) runs on AgentCore Runtime with a `BedrockModel` (default `us.amazon.nova-2-lite-v1:0`, overridable via `MODEL_ID`). It is created with `trace_attributes={"session.id": session_id}` so traces carry the session, and it wires three tools plus one hook.
 
 ### Tools (`tools.py`)
 

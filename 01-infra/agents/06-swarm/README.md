@@ -10,7 +10,7 @@ This multi-agent demo runs a team of three specialized agents that hand work to 
 
 ## How it works
 
-The entrypoint (`agent.py`) builds a Strands `Swarm` from the `strands.multiagent` module on each turn (`_build_swarm`). Three `Agent` instances share one `BedrockModel` (default `us.amazon.nova-pro-v1:0`, overridable via `MODEL_ID`):
+The entrypoint (`agent.py`) builds a Strands `Swarm` from the `strands.multiagent` module on each turn (`_build_swarm`). Three `Agent` instances share one `BedrockModel` (default `us.amazon.nova-2-lite-v1:0`, overridable via `MODEL_ID`):
 
 - `researcher`: gathers 3 to 5 key facts, then hands off to the analyst. Never answers the user directly.
 - `analyst`: extracts the 2 to 3 most important insights and trade-offs, then hands off to the writer. Never answers directly.
