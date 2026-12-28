@@ -13,7 +13,8 @@ cd 01-infra && npx cdk synth -q
 
 # Agent tests (no model, no AWS); run inside each agent folder, needs strands-agents + pytest
 cd 01-infra/agents/01-agent-loop && python test_tools.py     # or: pytest test_tools.py
-# Same pattern: 10-memory-poisoning/test_gate.py, 11-chaos-resilience/test_hooks.py, common/test_guardrails.py
+# Same pattern: 10-memory-poisoning/test_gate.py, 11-chaos-resilience/test_hooks.py
+# common/test_guardrails.py has no runner: use `cd 01-infra/agents/common && pytest test_guardrails.py`
 
 # Frontend build
 cd 02-frontend/web && npm ci && npm run build
